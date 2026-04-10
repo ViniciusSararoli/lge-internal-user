@@ -3,7 +3,7 @@
 Aplicação Laravel simples que mostra a eficiência de produção por linha (Janeiro/2026).
 
 ## Requisitos
-- PHP 7.2+ (compatível com Laravel 7)
+- PHP 8.2+ (compatível com Laravel 7)
 - Composer
 - MySQL 8
 
@@ -50,6 +50,34 @@ INSERT INTO productivities (product_line, produced, defects, production_date, cr
 ('TV', 1800, 60, '2026-01-31', NOW(), NOW()),
 ('Ar-Condicionado', 900, 20, '2026-01-31', NOW(), NOW());
 ```
+
+## SQL (criar banco e tabela)
+
+Se preferir criar manualmente o banco e a tabela antes de rodar as migrations, use os comandos SQL abaixo.
+
+1) Criar o banco `lgeletronics`:
+
+```sql
+CREATE DATABASE IF NOT EXISTS lgeletronics
+	CHARACTER SET utf8mb4
+	COLLATE utf8mb4_unicode_ci;
+```
+
+2) Criar a tabela `productivities` (estrutura equivalente à migration):
+
+```sql
+CREATE TABLE IF NOT EXISTS productivities (
+	id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+	product_line VARCHAR(255) NOT NULL,
+	produced INT NOT NULL DEFAULT 0,
+	defects INT NOT NULL DEFAULT 0,
+	production_date DATE,
+	created_at TIMESTAMP NULL DEFAULT NULL,
+	updated_at TIMESTAMP NULL DEFAULT NULL
+);
+```
+
+Após criar o banco, ajuste as credenciais no arquivo `.env` e rode `php artisan migrate --seed` (ou apenas `php artisan db:seed` se preferir não rodar migrações).
 
 ## Observações
 - A eficiência é calculada como `(produzida - defeitos) / produzida * 100`.
