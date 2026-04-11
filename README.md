@@ -45,10 +45,15 @@ Exemplo de INSERT para simular dados (Janeiro/2026):
 
 ```sql
 INSERT INTO productivities (product_line, produced, defects, production_date, created_at, updated_at) VALUES
-('Geladeira', 1500, 45, '2026-01-31', NOW(), NOW()),
+('Geladeira 400L', 1500, 45, '2026-01-31', NOW(), NOW()),
+('Geladeira 440L', 1500, 54, '2026-01-31', NOW(), NOW()),
 ('Máquina de Lavar', 1200, 30, '2026-01-31', NOW(), NOW()),
-('TV', 1800, 60, '2026-01-31', NOW(), NOW()),
-('Ar-Condicionado', 900, 20, '2026-01-31', NOW(), NOW());
+('Máquina de Lavar Louça', 1300, 25, '2026-01-31', NOW(), NOW()),
+('TV 32', 1800, 60, '2026-01-31', NOW(), NOW()),
+('TV 40', 1700, 50, '2026-01-31', NOW(), NOW()),
+('Ar-Condicionado', 900, 20, '2026-01-31', NOW(), NOW()),
+('Ar-Condicionado Portatil', 950, 10, '2026-02-31', NOW(), NOW()
+);
 ```
 
 ## SQL (criar banco e tabela)
